@@ -1,3 +1,5 @@
+Required Notice: Copyright 2026 Prodiacy (https://github.com/Prodiacy)
+
 # Fern
 Helps beginners create git projects.
 
