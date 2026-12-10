@@ -16,7 +16,8 @@ namespace Fern
             .AddColumn("Commands")
             .AddRow("[purple]Create A Git Repository[/]", "Fern Create")
             .AddRow("[purple]Add .gitIgnore[/]", "Fern .gitignore")
-            .AddRow("[purple]Commit And Push To Your Github Repository[/]", "Fern upload \"Added something\" ");
+            .AddRow("[purple]Commit And Push To Your Github Repository[/]", "Fern upload \"Added something\" ")
+            .AddRow("[purple]Delete a .gitignore file[/]", "Fern rmgitignore");
             AnsiConsole.Write(table);
 
             string cdir = Directory.GetCurrentDirectory();
@@ -114,6 +115,25 @@ namespace Fern
                     }
                 }
                 #endregion .gitignore Creation
+
+                #region .gitignore Removal
+                if (args[0] == "RMGITIGNORE")
+                {
+                    string currentDir = Directory.GetCurrentDirectory();
+                    string gitignore = Path.Combine(currentDir, ".gitignore");
+                    if(File.Exists(gitignore))
+                    {
+                        if(AnsiConsole.Confirm($"[purple] Are you sure you want to remove the .gitignore file inside of {cdir}?[/]"))
+                        {
+                            File.Delete(gitignore);
+                        }
+                    }
+                    else if (!File.Exists(gitignore))
+                    {
+                        AnsiConsole.Markup($"[purple]Theres not a .gitignore inside of {cdir} to delete[/]");
+                    }
+                }
+                #endregion .gitignore Removal
             }
         }
 
