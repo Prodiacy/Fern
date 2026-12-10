@@ -27,3 +27,4 @@ MacOS = 🔴 As far as im aware it wont work on mac. Support for it eventually.
 Fern create (Creates a git repository and requires your remote origin link).
 Fern .gitignore (Lets you create a gitignore file if your project isnt a vscode one).
 Fern upload "added something" (Automatically commits and pushes for you).
+Fern rmgitignore (Lets you remove the existing .gitignore file inside the current directory if it exists).
